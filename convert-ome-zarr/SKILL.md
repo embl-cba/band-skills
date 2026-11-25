@@ -6,6 +6,8 @@ keywords: convert, conversion, export, save as, eubi, eubi-bridge, batch, to zar
 # Converting to OME-Zarr (or OME-TIFF) on BAND
 
 ## When the user asks you to convert: do it
+If the user asks how to convert it themselves (a terminal command, a script, a Slurm job), do not convert anything: answer with the terminal instructions further below.
+
 Use the tool convert_to_ome_zarr with the full paths; do not answer with these instructions. It runs in the background with EuBI-Bridge 0.4.2 from BAND's container /nfs/containers/eubi-bridge.sif and writes OME-Zarr to /scratch/<user>/ome-zarr (or ~/ome-zarr if the user has no folder on /scratch). Existing data is never overwritten. It is finished when it is listed as finished under Conversions, then it can be opened in Fiji with open_in_app.
 
 ## Where a conversion runs: this desktop or the BAND cluster

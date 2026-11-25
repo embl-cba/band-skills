@@ -5,13 +5,20 @@ These skills are short how-to for one kind of task on the BAND written in Markdo
 uses these skills to give correct, BAND-specific answers instead of guessing from its own memory.
 
 Where they live
-  - /nfs/containers/band-agent/skills/*.md on the BAND's NFS share. This folder
-    is a git repository.
+  - /nfs/containers/band-agent/skills/ on the BAND's NFS share. This folder
+    is a git repository (github.com/embl-cba/band-skills).
+  - One folder per skill, with the skill in SKILL.md (the Agent Skills layout,
+    also read by Goose and other agent programs):
+        nextflow/SKILL.md
+        nextflow/examples/...      optional extra files
   - Every desktop's agent reads this folder at each question. A new or updated
-    skill is used from the next question without restarts. Deleting a file
-    removes the skill.
+    skill is used from the next question without restarts. Deleting a skill's
+    folder removes the skill.
+  - Only SKILL.md goes into the BAND Agent chat's instructions; extra files in
+    a skill's folder are seen only by Goose (band-goose), which copies the
+    skills to ~/.agents/skills/band-<name> at each start.
   - in-place edits are only possible by root. The folder is read-only for other users.
-  - Only *.md files are skills
+  - README.txt and dot files (.git) are not skills.
 
 Format
   ---
