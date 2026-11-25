@@ -19,8 +19,7 @@ Format
   description: one line description of what it covers, when it is useful
   keywords: segment, nuclei, cellpose are comma-separated, lower case
   ---
-  # Title
-  The how-to: which BAND app, the menu path, the steps, tips.
+  # The how-to: which BAND app, the menu path, the steps, tips.
 
   With "always: true" in the front matter, a skill is not a how-to but part
   of the agent's general instructions. It is true in every conversation, not in
