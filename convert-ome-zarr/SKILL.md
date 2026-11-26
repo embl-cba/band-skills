@@ -53,7 +53,12 @@ apptainer exec -B /scratch:/scratch /nfs/containers/eubi-bridge.sif eubi to_zarr
 - Reads CZI, LIF, ND2, OME-TIFF, TIFF and other Bio-Formats types.
 - Several files that are parts of one dataset (channels or time points in the file names): see --channel_tag, --time_tag and --concatenation_axes in `eubi to_zarr --help`.
 - It keeps its settings in ~/.eubi_bridge_apptainer.
-- A file with several images (scenes, series) gives one result per image: <name>_scene0.ome.zarr, <name>_scene1.ome.zarr, ...
+- A file with several images (scenes, series) gives one result per image: <name>_scene0.ome.zarr, <name>_scene1.ome.zarr, ... A scene is a separate image (for example another position or area of the slide), not a channel, time point or z-plane: channels, z and time stay together inside each OME-Zarr.
+
+## After converting: what to suggest
+- View: Fiji (opens OME-Zarr in BigDataViewer) or QuPath (OME-Zarr 0.4). The agent can open it for the user.
+- Segment the OME-Zarr images: the Cellpose-SAM Nextflow pipeline (skill nextflow), which reads OME-Zarr directly. The Cellpose GUIs, ilastik and nnInteractive work on the original TIFF instead.
+- Do not suggest CellProfiler for segmentation.
 
 ## In a terminal, with QuPath's converter (single images, crops)
 Writes OME-Zarr version 0.4 or OME-TIFF; the extension of the output decides which:

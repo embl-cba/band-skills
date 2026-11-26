@@ -16,10 +16,26 @@ keywords: nextflow, pipeline, main.nf, nextflow.config, nf-core, dsl2, cellpose-
 1. If BAND's own containers (/nfs/containers, the apps of the menu) can do the task: write the pipeline from the examples below.
 2. Only if they cannot: use a pipeline of grp-cba/nextflow-pipelines (CBA's Nextflow pipelines, with a BAND config). On BAND:
    - main_cellpose_sam_zarr.nf: Cellpose-SAM segmentation of OME-Zarr images, on GPUs; writes label OME-Zarr images and a MoBIE table. Works on BAND (tested: its test image, 89 objects, 45 s on a GPU).
-   - main_tiled_cellpose_sam_zarr.nf and main_tile_constructor.nf: need the containers zarr_tools and multicut_stitching from the old EMBL registry, which BAND cannot reach. Do not offer them.
+   - main_tiled_cellpose_sam_zarr.nf: Cellpose-SAM on large OME-Zarr images in tiles, stitched into one label image; writes a MoBIE table. Works on BAND (tested 2026-11-26: 9 tiles on GPUs, stitched, MoBIE table opened in Fiji). Its zarr_tools and multicut_stitching containers are in /nfs/containers; BAND's second -c file points the pipeline to them.
+   - main_tile_constructor.nf: uses the same zarr_tools container; not tested on its own.
    - main_regionprops_zarr.nf: needs a conda environment that exists only at EMBL (/g/cba). Does not run on BAND. Do not offer it.
    - main_eubibridge_single.nf and main_eubibridge_concatenation.nf: their container (registry.git.embl.org) is not reachable from BAND; not tested with BAND's /nfs/containers/eubi-bridge.sif. To convert images use the agent's convert_to_ome_zarr instead (it uses that container).
 3. If neither fits, say so; do not invent containers.
+
+Running main_tiled_cellpose_sam_zarr.nf (tested on BAND): the same two -c files, and a CSV with one row per image:
+```
+dataset_id,input_image_path,tile_size_x,tile_size_y,tile_size_z,tile_overlap,resolution_level,x_min,x_max,y_min,y_max,z_min,z_max,segmentation_channels,halo,use_physical_units
+sample1,/scratch/<user>/ome-zarr/sample1.ome.zarr,,,,,,,,,,,,,,
+```
+Empty tile sizes: 4096 x 4096 in 2D, 256 x 256 x 256 in 3D. Do not write several channels as "0;1": the pipeline breaks on the ";"; use one channel or leave it empty.
+```
+cd /scratch/$USER/nextflow-pipelines
+nextflow run main_tiled_cellpose_sam_zarr.nf -c conf/band.config -c /usr/local/share/nextflow/nextflow-pipelines-band.config \
+    --input /scratch/$USER/input-tiled.csv --outdir /scratch/$USER/segmentation
+```
+Results: <outdir>/cellpose/<dataset_id>_merged_mask.ome.zarr (the stitched labels) and <outdir>/nf-tiled-segmentation-output-mobie.csv.
+
+Viewing the results: in Fiji, Plugins > MoBIE > Open > Open MoBIE Collection Table... and choose the -mobie.csv file: it shows the image with the labels and their table.
 
 Running main_cellpose_sam_zarr.nf:
 ```
