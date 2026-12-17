@@ -20,13 +20,15 @@ Where they live
   - in-place edits are only possible by root. The folder is read-only for other users.
   - README.txt and dot files (.git) are not skills.
 
+
 Format
-  ---
+  
   name: segment-cells 
   description: one line description of what it covers, when it is useful
   keywords: segment, nuclei, cellpose are comma-separated, lower case
-  ---
-  # The how-to: which BAND app, the menu path, the steps, tips.
+  
+  
+The how-to: which BAND app, the menu path, the steps, tips.
 
   With "always: true" in the front matter, a skill is not a how-to but part
   of the agent's general instructions. It is true in every conversation, not in
