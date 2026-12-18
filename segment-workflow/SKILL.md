@@ -53,8 +53,10 @@ user asks for that.
   (lower_case names, short values). Read them in main.nf as `params.<name>`.
 - images.csv (`sample,image_path`), the README, a copy of the inspection reports.
 - The pipeline modules are NOT copied: main.nf uses them from the shared copy
-  of grp-cba/nextflow-pipelines on BAND (a folder per version; the tools know
-  which). write_workflow turns
+  of grp-cba/nextflow-pipelines on BAND, /nfs/band-agent/nextflow-pipelines (the
+  tested version, read-only; modules in modules/embl-bast/<name>/main.nf, the
+  tiled segmentation in subworkflows/local/tiled_cellpose_sam_zarr/main.nf).
+  Nothing of it is in the user's home or /scratch. write_workflow turns
   `from './modules/...'` and `from './subworkflows/...'` into that full path,
   and links bin/, lib/ and assets/ next to main.nf (Nextflow needs them there).
 - One folder for everything: the workflow goes into <folder>/workflow/, the
