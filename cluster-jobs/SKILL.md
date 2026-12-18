@@ -25,6 +25,6 @@ singularity exec -B /scratch:/scratch /vd-containers/<app> <command>
 
 - Submit: `sbatch job.sh` (partition batch, the default).
 - Watch: `squeue -u $USER`; details afterwards: `sacct -j <jobid>`; cancel: `scancel <jobid>`.
-- A job can run on any node: read and write files in the home directory or /scratch/<user>, not /tmp (each node has its own /tmp).
+- A job can run on any node: read and write files in the home directory or /scratch/<code>, not /tmp (each node has its own /tmp).
 - The software is the same as in the menu: the menu's apps are containers in /vd-containers, run with `singularity exec`; EuBI-Bridge conversions run in a job too (see the skill convert-ome-zarr).
 - Jobs and desktops share the 8 GPUs: a job holding a GPU for a long time can keep others from starting a GPU desktop.

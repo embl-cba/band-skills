@@ -23,7 +23,7 @@ BAND, the Bioimage ANalysis Desktop, is EMBL's platform of cloud desktops for bi
 - No separate backend or HPC cluster: desktops and batch jobs (Slurm, submitted from a desktop terminal; skill cluster-jobs) share the same 8 nodes.
 
 ## Files
-- The home directory and /scratch/<user> stay when a desktop ends.
+- The home directory and /scratch/<code> stay when a desktop ends.
 - BAND's policy: back up the home directory regularly; files older than 3 months will be removed.
 - Large data sets: S3 buckets (Mount S3 Buckets) or /scratch; image data as OME-Zarr suits cloud storage best.
 

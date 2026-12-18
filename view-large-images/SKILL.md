@@ -31,5 +31,5 @@ If the user is unsure of the version: the newer 0.5 has a file zarr.json in the 
 - HDF5 / N5 / Zarr that is not OME: Fiji, File > Import > HDF5/N5/Zarr/OME-NGFF...
 
 ## Tips
-- Large data belongs in /scratch/<user>, not in the home directory.
+- Large data belongs in /scratch/<code>, not in the home directory.
 - Opening a big image as a normal ImageJ image loads all of it into memory; BigDataViewer does not. If Fiji runs out of memory, start a desktop with more memory in the portal.

@@ -34,4 +34,4 @@ Fiji > Plugins > Tracking > TrackMate. It can segment with Cellpose or StarDist 
 
 ## Tips
 - In the Cellpose GUIs, save the result with File > Save (a _seg.npy file next to the image) or export the masks as PNG or TIFF from the File menu.
-- Work on a copy in /scratch/<user> for large data.
+- Work on a copy in /scratch/<code> for large data.

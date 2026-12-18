@@ -9,7 +9,7 @@ keywords: nextflow, pipeline, main.nf, nextflow.config, nf-core, dsl2, cellpose-
 - `nextflow` 26.10.4 in every desktop terminal (Java 21). Settings and caches: ~/.nextflow.
 - BAND's apps are Apptainer containers in /vd-containers/<app> (the same as the menu). A pipeline step uses one with `container '/vd-containers/<app>'`.
 - Every step runs as a Slurm job on the BAND cluster (8 nodes, 8 CPUs and 1 GPU each).
-- Work files: /scratch/<user>/nextflow-work (create /scratch/<user> with `mkdir -p /scratch/$USER`). Not /tmp: each node has its own.
+- Work files: /scratch/<code>/nextflow-work (create /scratch/<code> with `mkdir -p /scratch/$(basename $HOME)`). Not /tmp: each node has its own.
 - The EMBL container registry (registry.git.embl.org) cannot be reached from BAND: use the containers in /vd-containers.
 
 ## Which pipeline to use: BAND's containers first, then grp-cba/nextflow-pipelines
@@ -30,35 +30,35 @@ keywords: nextflow, pipeline, main.nf, nextflow.config, nf-core, dsl2, cellpose-
 Running main_tiled_cellpose_sam_zarr.nf (tested on BAND): the same two -c files, and a CSV with one row per image:
 ```
 dataset_id,input_image_path,tile_size_x,tile_size_y,tile_size_z,tile_overlap,resolution_level,x_min,x_max,y_min,y_max,z_min,z_max,segmentation_channels,halo,use_physical_units
-sample1,/scratch/<user>/ome-zarr/sample1.ome.zarr,,,,,,,,,,,,,,
+sample1,/scratch/<code>/ome-zarr/sample1.ome.zarr,,,,,,,,,,,,,,
 ```
 Empty tile sizes: 4096 x 4096 in 2D, 256 x 256 x 256 in 3D. Do not write several channels as "0;1": the pipeline breaks on the ";"; use one channel or leave it empty.
 ```
-mkdir -p /scratch/$USER/segmentation-run && cd /scratch/$USER/segmentation-run
+mkdir -p /scratch/$(basename $HOME)/segmentation-run && cd /scratch/$(basename $HOME)/segmentation-run
 P=/nfs/band-agent/nextflow-pipelines
 nextflow run $P/main_tiled_cellpose_sam_zarr.nf -c $P/conf/band.config -c /usr/local/share/nextflow/nextflow-pipelines-band.config \
-    --input /scratch/$USER/input-tiled.csv --outdir /scratch/$USER/segmentation
+    --input /scratch/$(basename $HOME)/input-tiled.csv --outdir /scratch/$(basename $HOME)/segmentation
 ```
 Results: <outdir>/cellpose/<dataset_id>_merged_mask.ome.zarr (the stitched labels) and <outdir>/nf-tiled-segmentation-output-mobie.csv.
 
 Viewing the results: in Fiji, Plugins > MoBIE > Open > Open MoBIE Collection Table... and choose the -mobie.csv file: it shows the image with the labels and their table.
 
 Running main_cellpose_sam_zarr.nf (from the same shared copy, no clone needed).
-Input: OME-Zarr images only (convert other formats first). A CSV sample sheet, e.g. /scratch/<user>/input.csv:
+Input: OME-Zarr images only (convert other formats first). A CSV sample sheet, e.g. /scratch/<code>/input.csv:
 ```
 dataset_id,input_uri,segmentation_channels
-sample1,/scratch/<user>/ome-zarr/sample1.zarr,
-sample2,/scratch/<user>/ome-zarr/sample2.zarr,0;1
+sample1,/scratch/<code>/ome-zarr/sample1.zarr,
+sample2,/scratch/<code>/ome-zarr/sample2.zarr,0;1
 ```
 (segmentation_channels optional: channel numbers separated by ";"; empty: the first channels.)
 ```
-mkdir -p /scratch/$USER/segmentation-run && cd /scratch/$USER/segmentation-run
+mkdir -p /scratch/$(basename $HOME)/segmentation-run && cd /scratch/$(basename $HOME)/segmentation-run
 P=/nfs/band-agent/nextflow-pipelines
 nextflow run $P/main_cellpose_sam_zarr.nf -c $P/conf/band.config -c /usr/local/share/nextflow/nextflow-pipelines-band.config \
-    --input /scratch/$USER/input.csv --outdir /scratch/$USER/segmentation
+    --input /scratch/$(basename $HOME)/input.csv --outdir /scratch/$(basename $HOME)/segmentation
 ```
 - Both -c files are needed: the second one mounts /scratch into the container (the repo's conf/band.config does not).
-- Results: <outdir>/cellpose/<dataset_id>_labels.ome.zarr and <outdir>/nf-segmentation-output-mobie.csv (for MoBIE in Fiji). Work files: /scratch/<user>/nextflow.
+- Results: <outdir>/cellpose/<dataset_id>_labels.ome.zarr and <outdir>/nf-segmentation-output-mobie.csv (for MoBIE in Fiji). Work files: /scratch/<code>/nextflow.
 
 ## Rules for writing a pipeline for BAND
 - Start from an example below and change as little as possible. Do not write a nextflow.config: BAND's settings (Slurm, Apptainer, caches) apply to every pipeline already. Never Docker: BAND has no Docker.
@@ -95,7 +95,7 @@ main.nf:
 ```
 // Segment cells (or nuclei) in TIFF images with Cellpose on a GPU, one Slurm
 // job per image; the masks go to results/.
-//   nextflow run main.nf --images 'images/*.tif' -w /scratch/$USER/nextflow-work
+//   nextflow run main.nf --images 'images/*.tif' -w /scratch/$(basename $HOME)/nextflow-work
 params.images = 'images/*.tif'
 params.outdir = 'results'
 params.model = 'cyto3'      // cyto3: whole cells; nuclei: nuclei
@@ -134,7 +134,7 @@ main.nf:
 ```
 // Count nuclei in TIFF images on BAND: Cellpose on a GPU per image (Slurm
 // jobs), then one table of counts.
-//   nextflow run main.nf --images 'images/*.tif' -w /scratch/$USER/nextflow-work
+//   nextflow run main.nf --images 'images/*.tif' -w /scratch/$(basename $HOME)/nextflow-work
 params.images = 'images/*.tif'
 params.outdir = 'results'
 params.diameter = 20
@@ -198,8 +198,8 @@ Result: results/counts.csv (image,nuclei) and one mask per image (*_cp_masks.tif
 ## Running it
 In a desktop terminal, in the folder with main.nf:
 ```
-mkdir -p /scratch/$USER/nextflow-work
-nextflow run main.nf --images 'images/*.tif' -w /scratch/$USER/nextflow-work
+mkdir -p /scratch/$(basename $HOME)/nextflow-work
+nextflow run main.nf --images 'images/*.tif' -w /scratch/$(basename $HOME)/nextflow-work
 ```
 - After a failure, fix it and add `-resume`: finished steps are not run again.
 - Each step's files and logs: the work folder that the error message names (.command.sh, .command.err, .command.log). The whole run: .nextflow.log in the folder you started from.
@@ -211,7 +211,7 @@ nextflow run main.nf --images 'images/*.tif' -w /scratch/$USER/nextflow-work
 #SBATCH --mem=4G
 #SBATCH -t 24:00:00
 #SBATCH -o nextflow-%j.out
-nextflow run main.nf --images 'images/*.tif' -w /scratch/$USER/nextflow-work
+nextflow run main.nf --images 'images/*.tif' -w /scratch/$(basename $HOME)/nextflow-work
 ```
 - A notice "Nextflow 26.x.y is available" can be ignored.
-- When finished and the results are checked: delete /scratch/<user>/nextflow-work, it can grow large.
+- When finished and the results are checked: delete /scratch/<code>/nextflow-work, it can grow large.

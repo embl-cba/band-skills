@@ -8,7 +8,7 @@ keywords: convert, conversion, export, save as, eubi, eubi-bridge, batch, to zar
 ## When the user asks you to convert: do it
 If the user asks how to convert it themselves (a terminal command, a script, a Slurm job), do not convert anything: answer with the terminal instructions further below.
 
-Use the tool convert_to_ome_zarr with the full paths; do not answer with these instructions. It runs in the background with EuBI-Bridge 0.4.2 from BAND's container /vd-containers/eubi-bridge.sif and writes OME-Zarr to /scratch/<user>/ome-zarr (or ~/ome-zarr if the user has no folder on /scratch). Existing data is never overwritten. It is finished when it is listed as finished under Conversions, then it can be opened in Fiji with open_in_app.
+Use the tool convert_to_ome_zarr with the full paths; do not answer with these instructions. It runs in the background with EuBI-Bridge 0.4.2 from BAND's container /vd-containers/eubi-bridge.sif and writes OME-Zarr to /scratch/<code>/ome-zarr (or ~/ome-zarr if the user has no folder on /scratch). Existing data is never overwritten. It is finished when it is listed as finished under Conversions, then it can be opened in Fiji with open_in_app.
 
 ## Where a conversion runs: this desktop or the BAND cluster
 - On this desktop: for small images. It uses half of the desktop's CPUs and stops if the desktop ends.
@@ -32,7 +32,7 @@ apptainer exec -B /scratch:/scratch /vd-containers/eubi-bridge.sif eubi to_zarr 
     --bf_read_concurrency 1 --bf_tile_size_mb 32 --max_retries 0
 ```
 
-Use --skip_dask True and --max_processes 1: with them a 2 GB image needed 0.6 GB of memory, without them 2.7 GB (and much more with older versions). INPUT and OUTPUT_FOLDER must be in the home directory or /scratch/<user>, not /tmp.
+Use --skip_dask True and --max_processes 1: with them a 2 GB image needed 0.6 GB of memory, without them 2.7 GB (and much more with older versions). INPUT and OUTPUT_FOLDER must be in the home directory or /scratch/<code>, not /tmp.
 
 The sections below are for users who ask how to do it themselves.
 
@@ -79,5 +79,5 @@ singularity exec -B /scratch:/scratch /vd-containers/qupath /opt/qupath/QuPath/b
 Open it in Fiji (File > Import > OME-Zarr..., as an ImageJ image) and use File > Save As > Tiff... This loads the whole image into memory: for very large data, crop or choose a lower resolution first.
 
 ## Tips
-- Big conversions: write to /scratch/<user>, not the home directory.
+- Big conversions: write to /scratch/<code>, not the home directory.
 - Microscope image files often contain several images (series); check which one you need.

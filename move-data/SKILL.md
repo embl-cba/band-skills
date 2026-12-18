@@ -6,8 +6,8 @@ keywords: s3, bucket, upload, download, transfer, copy data, move data, get my d
 # Getting data in and out of BAND
 
 ## Where files live
-- Home directory (/home/<user>): settings, scripts, small data. Kept between desktops.
-- /scratch/<user>: large data and results. Kept between desktops.
+- Home directory (/home/<code>): settings, scripts, small data. Kept between desktops.
+- /scratch/<code>: large data and results. Kept between desktops.
 - Both are the same on every BAND desktop.
 
 ## S3 buckets (object storage)
@@ -19,7 +19,7 @@ It is unmounted when the desktop ends. Copy what you work on to /scratch for spe
 
 ## Cloud storage and other servers: rclone
 - Rclone GUI (Applications > Data Access > Rclone GUI) opens rclone's web page to set up a remote (S3, Google Drive, Dropbox, OneDrive, SFTP, WebDAV and many more) and copy files.
-- In a terminal: `rclone config` to set up a remote, then for example `rclone copy remote:folder /scratch/<user>/folder -P`.
+- In a terminal: `rclone config` to set up a remote, then for example `rclone copy remote:folder /scratch/<code>/folder -P`.
 
 ## Other tools (Applications > Data Access)
 - Aspera Client: fast transfers to and from Aspera servers (some public archives).
@@ -29,4 +29,4 @@ It is unmounted when the desktop ends. Copy what you work on to /scratch for spe
 - Double Commander (Applications > System Tools): two-pane file manager to copy between home, /scratch and mounted buckets.
 
 ## Tips
-- Large transfers: copy into /scratch/<user>, and keep the desktop running until they finish.
+- Large transfers: copy into /scratch/<code>, and keep the desktop running until they finish.
